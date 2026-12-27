@@ -1,0 +1,37 @@
+{
+  "name": "razreshete-izlitane",
+  "version": "1.0.0",
+  "description": "Разрешете излитане — интерактивна книга-игра с 3D летателен симулатор",
+  "productName": "Разрешете излитане",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "quasar dev",
+    "build": "quasar build",
+    "test": "node --test \"tests/*.test.js\"",
+    "postinstall": "quasar prepare --silent",
+    "build:compact": "COMPACT=1 quasar build"
+  },
+  "dependencies": {
+    "@fontsource-variable/literata": "^5.2.0",
+    "@fontsource-variable/sofia-sans": "^5.2.0",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^5.2.0",
+    "@fontsource-variable/vollkorn": "^5.2.0",
+    "@quasar/extras": "^2.1.0",
+    "pinia": "^4.0.2",
+    "quasar": "^2.36.0",
+    "three": "^0.180.0",
+    "vue": "^3.5.22",
+    "vue-i18n": "^11.3.0",
+    "vue-router": "^5.0.6"
+  },
+  "devDependencies": {
+    "@quasar/app-vite": "^3.10.4",
+    "autoprefixer": "^10.4.27",
+    "postcss": "^8.5.8",
+    "sass-embedded": "^1.90.0"
+  },
+  "engines": {
+    "node": ">= 26 || ^24 || ^22.12"
+  }
+}

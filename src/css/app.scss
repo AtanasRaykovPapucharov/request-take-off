@@ -1,0 +1,58 @@
+@import '@fontsource-variable/sofia-sans/index.css';
+@import '@fontsource-variable/sofia-sans-extra-condensed/index.css';
+@import '@fontsource-variable/literata/index.css';
+@import '@fontsource-variable/vollkorn/index.css';
+
+/*
+ * Four book designs, each in light and dark. Everything on screen uses these tokens.
+ * bg: field behind the page; paper: the page; key: the strongest colour, for the main action; mark: pencil and warnings.
+ */
+@mixin tokens($bg, $onbg, $paper, $ink, $soft, $rule, $key, $onkey, $mark, $tint) {
+  --bg: #{$bg}; --on-bg: #{$onbg}; --paper: #{$paper}; --ink: #{$ink}; --soft: #{$soft}; --rule: #{$rule};
+  --key: #{$key}; --on-key: #{$onkey}; --mark: #{$mark}; --tint: #{$tint};
+}
+body {
+  --ui: 'Sofia Sans Variable', 'Segoe UI', system-ui, sans-serif; --display: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
+  --read: 'Literata Variable', Georgia, serif; --head: var(--display); --head-weight: 700; --r: 4px;
+  background: var(--bg); color: var(--ink); font-family: var(--ui); font-size: 1rem; -webkit-tap-highlight-color: transparent;
+}
+body.design-logbook { @include tokens(#2f7f7b, #ffffff, #f2f5ef, #17211f, #4b5b56, #a9beb6, #17403f, #ffffff, #b8231f, #e0e9e1); }
+body.design-logbook.body--dark { @include tokens(#0d2423, #e6ece4, #17302e, #e6ece4, #a8bab4, #35544f, #6cc4b9, #06201e, #ff8f79, #203e3a); }
+body.design-cockpit { @include tokens(#48514f, #ffffff, #9fd0c9, #06201e, #1d4542, #59a098, #15191a, #f4f4ec, #a01410, #b7ddd7); --read: 'Sofia Sans Variable', sans-serif; --r: 10px; }
+body.design-cockpit.body--dark { @include tokens(#0d1314, #f7ead0, #143735, #f7ead0, #bccab6, #2c625d, #c93a26, #ffffff, #ffb43a, #1b4745); }
+body.design-chart { @include tokens(#a4cadb, #14222e, #fbfcf4, #1c2733, #4f5e69, #b7c88c, #9c1f6b, #ffffff, #9c1f6b, #e8f0d1); --read: 'Vollkorn Variable', Georgia, serif; --head: 'Vollkorn Variable', Georgia, serif; --head-weight: 600; --r: 0px; }
+body.design-chart.body--dark { @include tokens(#0f1d2b, #e4ecee, #1a2c3b, #e4ecee, #a7b8c2, #456250, #f08cc5, #2b0a1d, #f08cc5, #243b45); }
+body.design-blueprint { @include tokens(#d3dfea, #0f2f63, #ffffff, #123a7a, #476394, #9cb5d9, #123a7a, #ffffff, #bf3518, #e9f0fa); --read: 'Sofia Sans Variable', sans-serif; --r: 0px; }
+body.design-blueprint.body--dark { @include tokens(#0b2850, #eef4ff, #123a73, #eef4ff, #b9ccec, #5479b4, #ffffff, #123a73, #ffd166, #1b4787); }
+
+h1, h2, h3, h4, p, ul, ol { margin: 0; padding: 0; }
+h1, h2, h3 { font-family: var(--head); font-weight: var(--head-weight); line-height: 1.02; letter-spacing: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 7vw, 3.6rem); }
+h2 { font-size: clamp(1.7rem, 4.6vw, 2.3rem); }
+h3 { font-size: 1.35rem; }
+a { color: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+
+.wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; }
+.page-head { color: var(--on-bg); padding-bottom: 20px; p { margin-top: 8px; font-size: 1.06rem; max-width: 60ch; } }
+.card { background: var(--paper); color: var(--ink); border-radius: var(--r); padding: 20px; }
+.muted { color: var(--soft); }
+.grid2 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+
+/* Buttons are ours; Quasar supplies ripple, focus handling and loading states. */
+.q-btn { text-transform: none; font-weight: 650; border-radius: var(--r); min-height: 46px; letter-spacing: 0; }
+.btn-key { background: var(--key) !important; color: var(--on-key) !important; }
+.btn-line { box-shadow: inset 0 0 0 1.5px currentColor; color: var(--ink); }
+.q-field--outlined .q-field__control { border-radius: var(--r); }
+.q-field__native, .q-field__label { color: var(--ink) !important; }
+.q-field--outlined .q-field__control::before { border-color: var(--soft) !important; }
+.q-slider { color: var(--key); }
+.q-toggle__inner--truthy { color: var(--key); }
+.seg { display: flex; flex-wrap: wrap; gap: 6px;
+  button { font: 600 1rem var(--ui); color: var(--ink); background: var(--tint); border: 0; border-radius: var(--r); padding: 10px 14px; min-height: 44px; cursor: pointer; box-shadow: inset 0 0 0 1px var(--rule); }
+  button[aria-pressed=true], button[aria-checked=true] { background: var(--key); color: var(--on-key); box-shadow: none; }
+}
+.fade-enter-active, .fade-leave-active { transition: opacity .22s; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
