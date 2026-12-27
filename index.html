@@ -9,6 +9,22 @@
     <meta name="theme-color" content="#2f7f7b">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
+      <!-- Game Book Hub: официалният адрес е https://gamebookhub.com/requesttakeoff/ -->
+    <link rel="canonical" href="https://gamebookhub.com/requesttakeoff/" />
+    <meta property="og:url" content="https://gamebookhub.com/requesttakeoff/" />
+    <meta property="og:image" content="https://gamebookhub.com/og/request-take-off.jpg" />
+    <script>
+      // пазачът (middleware.js) слага ?gbh_c=1 при пренасочване от служебния адрес – махаме го от адреса
+      ;(function () {
+        try {
+          var u = new URL(location.href)
+          if (u.searchParams.has('gbh_c')) {
+            u.searchParams.delete('gbh_c')
+            history.replaceState(history.state, '', u.pathname + u.search + u.hash)
+          }
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <!-- quasar:entry-point -->

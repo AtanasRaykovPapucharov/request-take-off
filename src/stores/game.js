@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { STORY, ENDINGS } from '@/content/index.js'
+import { reportEnding } from '../hub.js'
 
 /** The eight marks of the first part. */
 export const SUBJECTS = [
@@ -45,7 +46,7 @@ export const useGame = defineStore('game', {
     allowed (c) { return !c[2]?.if || !!c[2].if(this.s, this.f) },
     choose (c) { this.choices++; this.apply(c[2]); this.go(c[1]) },
     go (id) {
-      if (ENDINGS[id]) { this.ending = id; if (!this.endings.includes(id)) this.endings.push(id); return }
+      if (ENDINGS[id]) { this.ending = id; if (!this.endings.includes(id)) { this.endings.push(id); reportEnding(id) } return }
       const n = STORY[id]; if (!n) return
       this.trail.push(this.node); this.node = id
       if (n.ch >= 7) this.part2 = true

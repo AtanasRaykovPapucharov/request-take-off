@@ -4,7 +4,7 @@ import { defineConfig } from '#q-app'
 const compact = !!process.env.COMPACT
 
 export default defineConfig(() => ({
-  boot: ['i18n'],
+  boot: ['gbh', 'i18n'],
   css: ['app.scss'],
   build: {
     vueRouterMode: 'hash',
