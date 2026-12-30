@@ -1,6 +1,6 @@
 <template>
   <q-layout view="hHh lpR fFf">
-    <HubBack float />
+    <gbh-hub-link floating corner="tl"></gbh-hub-link>
     <q-drawer v-if="wide && !home" :model-value="true" :width="208" :breakpoint="0" class="rail" bordered>
       <router-link :to="{ name: 'menu' }" class="brand">{{ t('title') }}</router-link>
       <nav>
@@ -19,7 +19,6 @@
 </template>
 
 <script setup>
-import HubBack from '../components/HubBack.vue'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useQuasar } from 'quasar'

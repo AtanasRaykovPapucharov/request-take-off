@@ -7,6 +7,10 @@ export default defineConfig(() => ({
   boot: ['gbh', 'i18n'],
   css: ['app.scss'],
   build: {
+    // <gbh-hub-link> е custom element от gamebookhub.com/embed/hub-link.js
+    viteVuePluginOptions: {
+      template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('gbh-') } }
+    },
     vueRouterMode: 'hash',
     publicPath: './',
     distDir: compact ? 'dist/compact' : undefined,
